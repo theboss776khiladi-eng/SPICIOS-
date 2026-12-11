@@ -29,7 +29,9 @@ postUser.post("/register", async (req, res, next) => {
 //register the products
 
 postUser.post("/products/register", async (req, res, next) => {
-  const { name, description, tags, price, ExpiryDate } = validateProduct.parse(req.body);
+  const { name, description, tags, price, ExpiryDate } = validateProduct.parse(
+    req.body,
+  );
   try {
     const productDone = await ProductRegister.create({
       name: name,
