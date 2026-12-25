@@ -1,29 +1,8 @@
 import { useState } from "react";
 import { ArrowRight, Plus } from "lucide-react";
 
-const ProductsGrid = (PRO_D) => {
-  const [productsData, setProductsData] = useState([
-    {
-      name: "Aadhunik Mirch",
-      price: "10",
-      image: "https://i.ibb.co/wNCgJ4YP/81h-V1hv-M4-LL-SL1500.png",
-    },
-    {
-      name: "Aadhunik Mirch",
-      price: "10",
-      image: "https://i.ibb.co/wNCgJ4YP/81h-V1hv-M4-LL-SL1500.png",
-    },
-    {
-      name: "Aadhunik Mirch",
-      price: "10",
-      image: "https://i.ibb.co/wNCgJ4YP/81h-V1hv-M4-LL-SL1500.png",
-    },
-    {
-      name: "Aadhunik Mirch",
-      price: "10",
-      image: "https://i.ibb.co/wNCgJ4YP/81h-V1hv-M4-LL-SL1500.png",
-    },
-  ]);
+const ProductsGrid = ({products}) => {
+  const [productsData, setProductsData] = useState([...products]);
   return (
     <div className="mb-4 flex flex-col min-h-24 w-full border-black bg-cream">
       <div className="px-5 py-4 flex flex-row justify-between items-center">
@@ -65,6 +44,14 @@ const ProductsGrid = (PRO_D) => {
                   className="text-saffron-dark bg-white p-2 border rounded-full hover:bg-saffron-dark hover:text-white cursor-pointer transition-colors duration-450 ease-in-out"
                 >
                   <Plus className="w-5 h-5" />
+                </button>
+                <button
+                  id="add-btn"
+                  className="text-spice-red bg-white p-2 border rounded-full hover:text-white cursor-pointer transition-colors duration-450 ease-in-out"
+                >
+                  <Plus className="w-5 h-5" onClick={(e) => {
+                    
+                  }}/>
                 </button>
               </div>
             </div>

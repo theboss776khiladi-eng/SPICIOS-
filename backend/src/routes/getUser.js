@@ -14,9 +14,9 @@ getUser.get("/user", async (req, res, next) => {
   }
 });
 getUser.get("/products", async (req, res, next) => {
-  const produts = await ProductRegister.find();
+  const products = await ProductRegister.find();
   console.log(req.cookies.email);
-  res.status(200).json({ success: true, produts: produts });
+  res.status(200).json({ success: true, products: products });
 });
 
 export default getUser;

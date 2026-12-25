@@ -6,11 +6,12 @@ import { validateProduct, ProductRegister } from "../models/Products.model.js";
 const postUser = Router();
 
 postUser.post("/register", async (req, res, next) => {
-  const { username, phone, email, password } = validateUser.parse(req.body);
-  const hashedPass = await bcrypt.hash(password, 10);
-
   try {
-    // registring user
+    const { username, phone, email, password } = validateUser.parse(req.body);
+    const hashedPass = await bcrypt.hash(password, 10);
+
+    //register user
+
     const userMade = await User.create({
       username: username,
       email: email,
@@ -19,10 +20,17 @@ postUser.post("/register", async (req, res, next) => {
     });
     res
       .status(201)
+      .cookie("JWT_Token",email)
       .json({ success: true, message: "user registerd succesfully" });
   } catch (error) {
-    res.status(400).json({ message: error.message, success: false });
-    console.log(`error occured: ${error}`);
+    if (error.code === 11000) {
+      return res.status(409).json({
+        success: false,
+        message: "This phone number is already registered.",
+      });
+      res.status(400).json({ message: error.message, success: false });
+      console.log(`error occured: ${error}`);
+    }
   }
 });
 

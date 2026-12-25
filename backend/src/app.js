@@ -10,11 +10,7 @@ export const app = express();
 
 
 app.use(express.json());
- app.use(cors(//{
-//     origin: process.env.FRONTLINK,
- //    credentials: true,
- //}
-));
+ app.use(cors());
 app.use(cookieParser());
 app.use("/auth", postUser)
 app.use("/",Get)

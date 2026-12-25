@@ -71,8 +71,7 @@ const productSchema = new Schema({
   },
   tags: {
     type: [String],
-    required: [true, { message: "please enter alleast one relevent tag" }],
-    default: [],
+    required: [true, "please enter alleast one relevent tag"],
   },
   price: {
     type: String,

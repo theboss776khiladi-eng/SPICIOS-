@@ -21,6 +21,7 @@
   --color-spice-red: #b8421e;
   --color-spice-orange: #d4652b;
   --color-spice-yellow: #e8a838;
+  --color-less-white: rgba(255, 255, 255, 0.28);
 }
 /* google fonts*/
 .font-nunito {

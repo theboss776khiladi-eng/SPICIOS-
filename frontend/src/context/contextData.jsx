@@ -1,5 +1,5 @@
 import { createContext, useContext, useState } from 'react';
 
-const ContextData = createContext(undefined);
+const UserContext = createContext(null);
 
-export default ContextData;
+export default UserContext;
